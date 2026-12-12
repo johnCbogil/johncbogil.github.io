@@ -103,11 +103,30 @@
 
         <section class="quote-section" aria-label="Quote">
           <blockquote>
-            <p>“The philosophers have only interpreted the world, the point, however, is to change it.”</p>
+            <p id="home-quote">“The philosophers have only interpreted the world, the point, however, is to change it.”</p>
           </blockquote>
         </section>
       </main>
 
     </div>
+    <script>
+      const homeQuote = document.getElementById('home-quote');
+      const homeQuotes = [
+        homeQuote.textContent,
+        '“All of physics is either impossible or trivial. It is impossible until you understand it, and then it becomes trivial.”',
+        '“The ultimate, hidden truth of the world is that it is something that we make, and could just as easily make differently.”',
+        '“The strongest predictor of founder success may just be a willingness to look stupid.”',
+        '“The most powerful person in the world is the storyteller. The storyteller sets the vision, values and agenda of an entire generation that is to come.”',
+        '“The more u larp, the less u larp”',
+      ];
+
+      try {
+        const quoteIndex = Number(sessionStorage.getItem('homeQuoteIndex'));
+        sessionStorage.setItem('homeQuoteIndex', (quoteIndex + 1) % homeQuotes.length);
+        homeQuote.textContent = homeQuotes[quoteIndex];
+      } catch {
+        // Keep the default quote if browser storage is unavailable.
+      }
+    </script>
   </body>
 </html>
